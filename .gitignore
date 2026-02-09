@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Project-specific
+.pencil_engraver_state.json
+pencils.txt
+config.yaml
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

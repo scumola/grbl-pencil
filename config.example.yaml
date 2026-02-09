@@ -1,0 +1,125 @@
+# GRBL Pencil Engraver - Configuration File
+# Copy this to config.yaml and customize for your machine
+
+machine:
+  # Serial port (Linux: /dev/ttyUSB0, /dev/ttyACM0)
+  port: "/dev/ttyUSB0"
+
+  baud: 115200
+  has_limit_switches: false
+  has_homing: false
+
+  # Software safety limits (mm from work zero)
+  # IMPORTANT: Measure your engraver's frame and set these conservatively
+  # These prevent crashes since there are no hardware limit switches
+  max_x: 200.0
+  max_y: 200.0
+  min_x: -10.0
+  min_y: -10.0
+
+  # Movement speeds (mm/min)
+  max_speed: 3000
+  default_speed: 1000
+  positioning_speed: 2000
+
+laser:
+  # Laser power settings (0-100%)
+  engraving_power: 50
+  preview_power: 5
+
+  # M4 dynamic mode (recommended - laser power compensates for speed)
+  laser_mode: true
+
+  # GRBL $30 setting (max spindle/laser power)
+  max_power: 1000
+
+  # Second pass settings (for deeper/better engraving)
+  second_pass: false          # Enable second pass
+  second_pass_power: 50       # Power % for second pass
+  second_pass_speed: 800.0    # Speed (mm/min) for second pass
+
+positioning:
+  # Jig reference point (mm from work zero)
+  # This is where your pencil jig is located
+  jig_origin_x: 50.0
+  jig_origin_y: 100.0
+
+  # Fine-tuning offsets (mm)
+  offset_x: 0.0
+  offset_y: 0.0
+
+  # Return behavior after operations
+  return_after_preview: true
+  return_after_engrave: true
+  return_position: "jig_origin"  # Options: "zero", "jig_origin", "custom"
+
+  # Custom park position (if return_position: "custom")
+  park_x: 10.0
+  park_y: 10.0
+
+  # State file for position tracking
+  state_file: ".pencil_engraver_state.json"
+
+  # Position verification
+  warn_on_position_mismatch: true
+  max_position_drift: 1.0  # mm warning threshold
+
+layout:
+  # Font selection
+  # Options: "hershey" (fast, clean), "ttf" (comprehensive), "auto" (auto-select)
+  font_type: "hershey"
+
+  # Hershey font path (for stroke-based rendering)
+  # Download from: https://github.com/kamalmostafa/hershey-fonts
+  hershey_font: "fonts/hershey/hershey_simplex.jhf"
+
+  # TTF/OTF font path (for outline-based rendering)
+  # Download Noto fonts from: https://fonts.google.com/noto
+  ttf_font: "fonts/ttf/NotoSans-Regular.ttf"
+
+  # Font rendering parameters
+  font_size: 3.0           # mm height
+  stroke_width: 0.2        # mm (for TTF outline thickness, ignored for Hershey)
+
+  # Layout parameters
+  pencil_spacing: 9.75     # mm between pencil centers (can be fractional)
+  text_offset_x: 5.5       # mm from pencil start
+  text_offset_y: 0.0       # mm vertical offset
+  char_spacing: 0.0        # Additional spacing between characters
+
+  # Preview options
+  show_extents: true
+  show_centerline: true
+  extents_padding: 0.5     # mm
+
+  # Optional: Multi-script font configuration
+  # Uncomment to enable automatic font selection based on detected script
+  # font_auto_select: true
+  # font_latin: "fonts/ttf/NotoSans-Regular.ttf"
+  # font_cyrillic: "fonts/ttf/NotoSans-Regular.ttf"
+  # font_cjk: "fonts/ttf/NotoSansCJK-Regular.ttf"
+  # font_arabic: "fonts/ttf/NotoNaskhArabic-Regular.ttf"
+  # font_hebrew: "fonts/ttf/NotoSansHebrew-Regular.ttf"
+  # font_default: "fonts/ttf/NotoSans-Regular.ttf"
+
+pencil:
+  length: 190.0            # mm
+  shape: "flat"            # or "hexagonal"
+
+safety:
+  # Safety margin from configured limits (mm)
+  boundary_margin: 5.0
+
+  # Confirmation and display
+  confirm_before_engrave: true
+  show_total_dimensions: true
+  emergency_stop_enabled: true
+
+  # GRBL settings verification (CRITICAL for safety and accuracy)
+  verify_grbl_settings: true
+  require_position_hold: true      # Require $1=255 (motors always energized)
+  warn_on_motor_deenergize: true   # Warn if $1 != 255
+
+  # Power cycle detection (prevents engraving with lost position)
+  detect_power_cycle: true
+  require_zero_after_power: true
